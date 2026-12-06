@@ -114,7 +114,7 @@ fun SettingsScreen(vm: AppViewModel, activity: FragmentActivity) {
             trailingContent = {
                 Switch(
                     checked = vm.blockScreenshots,
-                    onCheckedChange = { vm.setBlockScreenshots(it) }
+                    onCheckedChange = { vm.updateBlockScreenshots(it) }
                 )
             }
         )
@@ -127,7 +127,7 @@ fun SettingsScreen(vm: AppViewModel, activity: FragmentActivity) {
             trailingContent = {
                 Switch(
                     checked = vm.keepScreenOn,
-                    onCheckedChange = { vm.setKeepScreenOn(it) }
+                    onCheckedChange = { vm.updateKeepScreenOn(it) }
                 )
             }
         )
@@ -143,7 +143,7 @@ fun SettingsScreen(vm: AppViewModel, activity: FragmentActivity) {
             listOf(0 to "Système", 1 to "Clair", 2 to "Sombre").forEach { (m, label) ->
                 FilterChip(
                     selected = vm.themeMode == m,
-                    onClick = { vm.setThemeMode(m) },
+                    onClick = { vm.updateThemeMode(m) },
                     label = { Text(label) }
                 )
             }

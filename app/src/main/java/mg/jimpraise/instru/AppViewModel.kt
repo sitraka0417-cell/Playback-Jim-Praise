@@ -81,17 +81,17 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         autoLockSeconds = seconds
     }
 
-    fun setBlockScreenshots(v: Boolean) {
+    fun updateBlockScreenshots(v: Boolean) {
         prefs.blockScreenshots = v
         blockScreenshots = v
     }
 
-    fun setKeepScreenOn(v: Boolean) {
+    fun updateKeepScreenOn(v: Boolean) {
         prefs.keepScreenOn = v
         keepScreenOn = v
     }
 
-    fun setThemeMode(v: Int) {
+    fun updateThemeMode(v: Int) {
         prefs.themeMode = v
         themeMode = v
     }
@@ -402,13 +402,13 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         commit(tracks.map { if (it.id == id) it.copy(semitones = s, tempo = t) else it })
     }
 
-    fun setSemitones(v: Int) {
+    fun updateSemitones(v: Int) {
         semitones = v.coerceIn(-6, 6)
         pushParams()
         persistParams()
     }
 
-    fun setTempo(v: Float) {
+    fun updateTempo(v: Float) {
         tempo = v.coerceIn(0.5f, 1.5f)
         pushParams()
     }

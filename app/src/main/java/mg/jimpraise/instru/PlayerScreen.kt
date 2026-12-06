@@ -190,7 +190,7 @@ fun PlayerScreen(vm: AppViewModel) {
                 ) {
                     Text("Tonalité", style = MaterialTheme.typography.titleSmall)
                     TextButton(
-                        onClick = { vm.setSemitones(0) },
+                        onClick = { vm.updateSemitones(0) },
                         enabled = vm.semitones != 0
                     ) { Text("Original") }
                 }
@@ -199,7 +199,7 @@ fun PlayerScreen(vm: AppViewModel) {
                     horizontalArrangement = Arrangement.Center,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    FilledTonalIconButton(onClick = { vm.setSemitones(vm.semitones - 1) }) {
+                    FilledTonalIconButton(onClick = { vm.updateSemitones(vm.semitones - 1) }) {
                         Icon(Icons.Filled.Remove, "Baisser")
                     }
                     val n = vm.semitones
@@ -210,7 +210,7 @@ fun PlayerScreen(vm: AppViewModel) {
                         textAlign = TextAlign.Center,
                         style = MaterialTheme.typography.titleMedium
                     )
-                    FilledTonalIconButton(onClick = { vm.setSemitones(vm.semitones + 1) }) {
+                    FilledTonalIconButton(onClick = { vm.updateSemitones(vm.semitones + 1) }) {
                         Icon(Icons.Filled.Add, "Monter")
                     }
                 }
@@ -232,7 +232,7 @@ fun PlayerScreen(vm: AppViewModel) {
                 }
                 Slider(
                     value = vm.tempo,
-                    onValueChange = { vm.setTempo((it * 20).roundToInt() / 20f) },
+                    onValueChange = { vm.updateTempo((it * 20).roundToInt() / 20f) },
                     onValueChangeFinished = { vm.persistParams() },
                     valueRange = 0.5f..1.5f,
                     steps = 19
